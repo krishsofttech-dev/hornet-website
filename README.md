@@ -5,4 +5,5 @@ A premium cinematic product showcase website for the Honda Hornet CB350F, built 
 2.Live Development
 
 npm install
+
 npm run dev
