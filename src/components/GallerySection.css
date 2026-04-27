@@ -1,0 +1,411 @@
+
+/* ── ADD THESE TO THE BOTTOM OF GallerySection.css ── */
+
+/* Main image wrapper */
+.gallery-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  overflow: hidden;
+  background: #0a0a0a;
+}
+
+.gallery-bike-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Fade transition */
+.gallery-bike-img.fade-in {
+  animation: imgFadeIn 0.4s ease forwards;
+}
+.gallery-bike-img.fade-out {
+  animation: imgFadeOut 0.35s ease forwards;
+}
+
+@keyframes imgFadeIn {
+  from { opacity: 0; transform: scale(1.03); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes imgFadeOut {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(0.97); }
+}
+
+/* Overlay info bottom-left */
+.gallery-overlay-info {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 3;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(8px);
+  padding: 10px 16px;
+  border-left: 2px solid var(--red);
+}
+
+/* Auto indicator top-right */
+.gallery-auto-indicator {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 3;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(6px);
+  padding: 6px 12px;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.auto-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.7); }
+}
+
+.auto-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--gray-mid);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* Progress bar */
+.gallery-progress-bar {
+  display: flex;
+  gap: 4px;
+  padding: 0;
+  height: 3px;
+  background: var(--border);
+}
+
+.progress-seg {
+  flex: 1;
+  height: 100%;
+  background: var(--gray-dark);
+  transition: background 0.3s;
+}
+
+.progress-seg.done {
+  background: var(--gray-mid);
+}
+
+.progress-seg.active {
+  background: var(--accent, var(--red));
+  animation: fillProgress 3s linear forwards;
+}
+
+@keyframes fillProgress {
+  from { opacity: 0.5; }
+  to   { opacity: 1; }
+}
+
+/* Horizontal thumbnail strip */
+.gallery-thumbs {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.thumb-item {
+  flex: 1;
+  background: none;
+  border: 1px solid var(--border);
+  cursor: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 8px;
+  transition: border-color 0.3s, transform 0.2s;
+}
+
+.thumb-item:hover {
+  border-color: var(--border-bright);
+  transform: translateY(-2px);
+}
+
+.thumb-item.active {
+  border-color: var(--accent, var(--red));
+}
+
+.thumb-img-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/10;
+  overflow: hidden;
+  background: #0a0a0a;
+}
+
+.thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.thumb-item:hover .thumb-img {
+  transform: scale(1.05);
+}
+
+.thumb-overlay {
+  position: absolute;
+  inset: 0;
+  transition: background 0.3s;
+}
+
+.thumb-label {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gray-mid);
+}
+
+.thumb-item.active .thumb-label {
+  color: var(--white);
+}
+
+@media (max-width: 600px) {
+  .gallery-thumbs { gap: 8px; }
+  .thumb-label { display: none; }
+}.gallery-section {
+  padding: 120px 0;
+  background: var(--black);
+  position: relative;
+  overflow: hidden;
+}
+
+.gallery-bg {
+  position: absolute;
+  inset: 0;
+  transition: background 0.6s ease;
+  pointer-events: none;
+}
+
+.gallery-header {
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.gallery-title {
+  font-size: clamp(3rem, 7vw, 6.5rem);
+  line-height: 0.9;
+  color: var(--white);
+  margin-bottom: 60px;
+}
+
+.gallery-title-accent {
+  color: var(--red);
+  -webkit-text-stroke: 0;
+}
+
+.gallery-layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 60px;
+  align-items: start;
+}
+
+/* Main image */
+.gallery-main { position: relative; }
+
+.gallery-frame {
+  position: relative;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+}
+
+.gallery-frame-border {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--border);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.gallery-frame-border::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 32px; height: 32px;
+  border-top: 2px solid var(--red);
+  border-left: 2px solid var(--red);
+}
+
+.gallery-frame-border::after {
+  content: '';
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 32px; height: 32px;
+  border-bottom: 2px solid var(--red);
+  border-right: 2px solid var(--red);
+}
+
+.gallery-image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: background 0.6s ease;
+  min-height: 400px;
+}
+
+.gallery-bike-silhouette {
+  width: 90%;
+  max-width: 500px;
+  position: relative;
+}
+
+.bike-svg {
+  width: 100%;
+  height: auto;
+  transition: all 0.4s ease;
+  filter: drop-shadow(0 0 20px rgba(255,255,255,0.1));
+}
+
+.gallery-color-info {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gallery-tag {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: color 0.4s;
+}
+
+.gallery-color-name {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.gallery-replace-note {
+  position: absolute;
+  bottom: 24px;
+  right: 24px;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  color: var(--gray-dark);
+  letter-spacing: 0.1em;
+  opacity: 0.6;
+}
+
+/* Sidebar */
+.gallery-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.gallery-sidebar-label {
+  margin-bottom: -8px;
+}
+
+.color-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.color-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: none;
+  border: 1px solid transparent;
+  border-bottom: 1px solid var(--border);
+  padding: 16px 12px;
+  cursor: none;
+  transition: all 0.25s;
+  text-align: left;
+  width: 100%;
+}
+
+.color-option:hover {
+  border-color: var(--border-bright);
+  background: var(--surface);
+}
+
+.color-option.active {
+  border-color: var(--red);
+  background: rgba(204, 0, 0, 0.05);
+}
+
+.color-swatch {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 2px solid rgba(255,255,255,0.1);
+}
+
+.color-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.color-name {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.color-tag-sm {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--gray-mid);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.color-arrow {
+  color: var(--gray-dark);
+  font-size: 0.9rem;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.color-option.active .color-arrow,
+.color-option:hover .color-arrow {
+  color: var(--red);
+  transform: translateX(4px);
+}
+
+.gallery-cta-block {
+  margin-top: 8px;
+}
+
+@media (max-width: 900px) {
+  .gallery-layout { grid-template-columns: 1fr; }
+  .gallery-sidebar { max-width: 100%; }
+}

@@ -1,0 +1,11 @@
+This directory is for video assets.
+
+Place your MP4 video files here:
+- engine_full.mp4
+- fuel_injection.mp4  
+- cooling_system.mp4
+- gearbox.mp4
+- brakes.mp4
+- suspension.mp4
+
+See README.md for full specifications.
